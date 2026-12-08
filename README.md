@@ -1,14 +1,8 @@
 # RGB-Based 3D Reconstruction and Contact Estimation for Robotic Manipulation
 
-This repository presents a preliminary RGB-based 3D perception pipeline for estimating the geometry, part structure and manipulation contact candidates of an articulated object.
+This repository presents an RGB-based 3D perception pipeline for estimating object geometry, semantic part labels, rotation axes and geometric contact candidates for robotic manipulation.
 
-Experiments were conducted using a Kinova JACO robotic arm equipped with an Intel RealSense camera. A lever ball valve was selected as the experimental object.
-
-The pipeline combines multi-view reconstruction using COLMAP, semantic label fusion, geometric axis estimation and contact candidate generation.
-
-The objective is to investigate how reconstructed 3D geometry can support task-oriented robotic manipulation.
-
-The current implementation focuses on perception and geometric estimation. Physical grasping and manipulation have not yet been evaluated.
+Experiments were conducted using a Kinova JACO robotic arm equipped with an Intel RealSense camera and a lever ball valve. The pipeline combines COLMAP-based multi-view reconstruction, semantic label fusion and geometric estimation. Physical grasping and manipulation remain future work.
 
 ![Pipeline stages on the R01 session](experiments/R01/pipeline_figure/pipeline_stages.png)
 
