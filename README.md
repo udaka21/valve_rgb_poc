@@ -39,9 +39,9 @@ The reference is itself an estimate (stated σ ≈ 4.3 mm, 1.0°), so errors bel
 
 No new data was captured and the robot was not moved. Details: [experiments/R01/REPORT.md](experiments/R01/REPORT.md).
 
-- **Label-fusion ablation.** Minimum observing views has no effect up to 16. Agreement 0.8 gives a 30.9 mm stem-line error while the check still says `ok`, which is a silent failure; only 0.9 is flagged `weak`.
+- **Label-fusion ablation.** Minimum observing views has minimal effect up to 16 (stem line error 8.5–9.1 mm); from 20 upwards it rises to 23–28 mm. Agreement 0.8 gives a 30.9 mm stem-line error while the check still says `ok`, which is a silent failure; only 0.9 is flagged `weak`.
 - **Accuracy against CAD.** Median distance 1.54 mm (body) and 2.00 mm (lever) at the reference pose; completeness within 5 mm is 67 % (body) and 54 % (lever).
-- **Number of views.** With 8 or 16 images COLMAP registers too few views and no axis is produced. With 24 images the check reports `ok`, but the stem axis is about 125° wrong (lever partly reconstructed). That is a second silent failure. 32 and 48 images have not been tested yet.
+- **Number of views** (one random draw each). With 8 or 16 images too little of the valve is reconstructed and no axis is produced (COLMAP registers 3 of 8 and 8 of 16). With 24 images the check reports `ok`, but the stem axis is about 125° wrong because the lever is only partly reconstructed, whether COLMAP's or the arm's poses are used. That is a second silent failure. From 32 images the stem direction is recovered (5.7° at 32, 5.3° at 48, 5.3° at 62) and dense MVS takes 250 s instead of 544 s. The stem position is less stable: at 48 images it is 25.6 mm from the reference while the check still says `ok`.
 - **Gaussian splatting** (rendering only, not used for any measurement): PSNR 24.8 dB, SSIM 0.90 on 8 test renders.
 
 ![Label-fusion ablation](experiments/R01/fusion_ablation/fusion_ablation.png)
@@ -52,7 +52,7 @@ No new data was captured and the robot was not moved. Details: [experiments/R01/
 - The axis is a **geometric hypothesis**, not motion-based articulation estimation.
 - **No grasp or turning was executed.** Contacts are geometric candidates; collision and IK are unchecked; torque values are ideal r·F per newton, not safe or measured torques.
 - The reliability check can pass a wrong answer (fusion agreement 0.8; 24 views). A stricter check is future work.
-- The full scan uses 62 views and dense MVS takes about 9 minutes on the GPU used. Reducing views safely (view selection, a minimum-view study) is open work.
+- The full scan uses 62 views and dense MVS takes about 9 minutes on the GPU used (see Tested environment). 32 random views recovered the stem direction in one draw, but repeats and better view selection are needed before fewer views can be called reliable.
 - Thresholds in `config.yaml` are proposed starting values, not validated ones.
 
 ## Data in this repository
@@ -64,19 +64,23 @@ No new data was captured and the robot was not moved. Details: [experiments/R01/
 | `logs/manifest.json` | colour intrinsics and the camera pose of every image in the robot base frame |
 | `results/` | R01 outputs: point clouds, labels, axis, contacts, metrics, figures |
 | `experiments/R01/` | validation experiments: CSV, JSON, figures and report |
+| `models/TK-25A/` | CAD model of the valve: body, lever and full meshes (`.ply`, metres; valve frame: origin at the ball centre, x = flow axis, z = stem axis) and the dimension drawing (`TK-25A_dimensions.png`) |
+| `calibration/valve_gt_R01.txt` | the RGB-D reference: the CAD model fitted to the depth clouds of the R01 captures (valve pose in the robot base frame, handle angle, stated σ 4.3 mm / 1.0°) |
 
-Not included: the capture software and segmentation models (`Valve_Pipeline`), the CAD model and the RGB-D reference file. Without the reference, the pipeline still runs and reports reference errors as N/A.
+Not included: the capture software and segmentation models (`Valve_Pipeline`), and the raw depth data the reference was fitted to.
+
+**What can be reproduced from this repository alone.** Everything in the README: the reconstruction, alignment, label fusion, axis estimate, contact candidates, the internal checks, and the reference-based validation (errors against the RGB-D reference, cloud-to-CAD distances, fusion ablation). The one step that cannot be redone here is the RGB-D reference fit itself, which needs the depth data and `Valve_Pipeline`; its result is provided as `calibration/valve_gt_R01.txt`. Some CAD dimensions are assumed rather than measured, so distances below about 1 to 2 mm cannot be separated from model error.
 
 ## Running it
 
-Requirements: Python ≥ 3.10, COLMAP (a CUDA build is needed for dense reconstruction), and the packages in `requirements.txt`.
+Requirements: Python ≥ 3.10, COLMAP (a CUDA build is needed for dense reconstruction), and the packages in `requirements.txt` (minimum versions) or `requirements-lock.txt` (the exact tested versions).
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt
 ```
 
-Set `colmap.binary` in `config.yaml` to your COLMAP executable (or just `colmap` if it is on your PATH). Then, from this folder, with the included images, masks and poses:
+`config.yaml` calls `colmap` from your PATH; set `colmap.binary` to the full path if yours is elsewhere. Then, from this folder, with the included images, masks and poses:
 
 ```bash
 python3 scripts/run_colmap.py      --config config.yaml --force --profile low_texture   # Gate 2: SfM + MVS
@@ -85,12 +89,30 @@ python3 scripts/fuse_labels.py     --config config.yaml   # Gate 3: 3D labels
 python3 scripts/estimate_axis.py   --config config.yaml   # Gate 4: stem axis
 python3 scripts/grasp_candidates.py --config config.yaml  # Gate 5: contact candidates
 python3 scripts/evaluate.py        --config config.yaml   # metrics table
+python3 scripts/experiments/cad_accuracy.py   --config config.yaml   # cloud-to-CAD distances
+python3 scripts/experiments/fusion_ablation.py --config config.yaml  # label-fusion ablation
 python3 -m pytest -q tests                                 # synthetic tests
 ```
 
 COLMAP is not deterministic, so a rerun can differ slightly from the saved results. Capturing new sessions (`import_captures.py`, `capture_monitor.py`) needs the separate `Valve_Pipeline` software; see [PROCEDURE.md](PROCEDURE.md). Optional Gaussian splatting: [README_SPLAT.md](README_SPLAT.md). Experiment scripts: [scripts/experiments/README.md](scripts/experiments/README.md). Stage-by-stage design notes: [docs/PIPELINE.md](docs/PIPELINE.md).
 
 Exit codes: 0 pass, 3 pass with warnings (read them), 2 failed check or bad input.
+
+## Tested environment
+
+The R01 results were produced with:
+
+| | Version |
+|---|---|
+| OS | Ubuntu 24.04.5 LTS |
+| GPU / driver | NVIDIA GeForce RTX 5080, 16 GB / driver 595.58.03 |
+| CUDA toolkit | 12.8 |
+| COLMAP | 4.2.1, built from source with CUDA |
+| Python | 3.12.3 |
+| Python packages | `requirements-lock.txt` (numpy 2.5.5, scipy 1.18.1, opencv-python 5.1.0.95, pyyaml 6.0.4, matplotlib 3.11.2, pytest 9.2.0) |
+| Optional splatting | `requirements-splat-lock.txt` (torch 2.11.0+cu128, gsplat 1.5.3) |
+
+Dense MVS on 62 images took about 9 minutes on this GPU.
 
 ## Repository layout
 
@@ -106,6 +128,8 @@ scripts/triangulate_known_poses.py   alternative: reconstruction from the arm po
 scripts/gaussian_splat.py   optional renders (rendering only)
 scripts/experiments/        validation experiments on R01
 scripts/vrp/                library: config, io, geometry, fusion, axis, contacts
+models/TK-25A/              CAD model of the valve (reference only)
+calibration/valve_gt_R01.txt RGB-D reference pose (reference only)
 tests/                      synthetic tests
 ```
 

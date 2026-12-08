@@ -4,7 +4,7 @@
 dataset:
   # A Valve_Pipeline capture session (one valve placement, valve not moved).
   # R01 = new RGB scan session (2026-12-06). S03 = older 100-view TK-25A session (offline data):
-  # to use S03, change this AND reference.valve_gt to calibration/valve_gt_S03b.txt.
+  # to use S03, change this AND reference.valve_gt to ../Valve_Pipeline/calibration/valve_gt_S03b.txt (not published).
   source_session: ../Valve_Pipeline/realsense_captures/R01
   skip_robot_moving: true          # drop captures flagged robot_moving = 1 in pose_log.csv
   min_seg_pixels: 0                # 0 = keep views without a detected valve (they still help SfM)
@@ -32,7 +32,8 @@ camera:
   refine_intrinsics: false
 
 colmap:
-  binary: /home/udaka/Documents/GitHub/colmap_cuda/build/src/colmap/exe/colmap   # COLMAP 4.2.1 with CUDA (built 2026-12-06); apt 3.9.1 = "colmap"
+  binary: colmap                   # COLMAP on your PATH, or the full path to your build. R01 used COLMAP 4.2.1 built with CUDA;
+                                   # Ubuntu's apt package (3.9.1) has no CUDA, so dense MVS is skipped with it
   use_gpu: auto                    # auto | true | false
   matcher: exhaustive              # exhaustive is fine for <= ~150 images
   profile: default                 # default | low_texture (more SIFT features, weaker initial pair)
@@ -65,7 +66,8 @@ crop:
 
 reference:
   # Independent checks, never used to set the scale.
-  valve_gt: ../Valve_Pipeline/calibration/valve_gt_R01.txt    # RGB-D multiview fit (different modality); must match the session
+  valve_gt: calibration/valve_gt_R01.txt    # RGB-D multiview fit (different modality); must match the session.
+                                   # Copied from Valve_Pipeline/calibration; the CAD model is in models/TK-25A
   measured_lengths_m: {lever_length: 0.100, body_diameter: 0.038}   # TK-25A drawing: D 100 (KITZ catalogue), hex across flats 38 (caliper)
                                    # lever_length = stem centre to lever tip
 

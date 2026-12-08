@@ -1,0 +1,9 @@
+# Valve ground truth in the robot base frame (metres), written by valve_fuse_gt
+# (CAD model fitted to the merged valve clouds of the session's captures)
+# captures realsense_captures/R01 (tag R01), 55 of 61 captures used, written 2026-12-06 15:05:40
+# fit: 45% of merged points within 3 mm, RMS 3.05 mm; model TK-25A
+T_base_valve:  -0.020337868 0.997614719 -0.065963961 -0.056031701  0.177917338 0.068535846 0.981655876 -0.469022378  0.983835246 0.008228655 -0.178886828 0.332665610  0.000000000 0.000000000 0.000000000 1.000000000
+handle_angle_deg: -80.81
+sigma_t_mm: 4.3
+sigma_R_deg: 1.0
+id: R01

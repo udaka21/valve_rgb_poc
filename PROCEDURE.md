@@ -84,9 +84,12 @@ Reconstruction input stays RGB only. Say on any slide that the poses were initia
 
 ## G. Using the CUDA build of COLMAP
 
-After building it in ~/Documents/GitHub/colmap_cuda, set in `config.yaml`:
-```yaml
-colmap:
-  binary: /home/udaka/Documents/GitHub/colmap_cuda/build/src/colmap/exe/colmap
+After building it (for example in ~/Documents/GitHub/colmap_cuda), put the build on your PATH so that
+`colmap` runs it, e.g. in `~/.bashrc`:
+
+```bash
+export PATH="$HOME/Documents/GitHub/colmap_cuda/build/src/colmap/exe:$PATH"
 ```
+
+(or set `colmap.binary` in `config.yaml` to the full path of the executable). Check with `colmap help | head -3` (it should show 4.2.1 with CUDA).
 Then rerun from `run_colmap.py --force` (or section F). Dense MVS then runs automatically.
