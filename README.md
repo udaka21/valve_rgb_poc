@@ -1,0 +1,122 @@
+# valve_rgb_poc
+
+**RGB-only multi-view reconstruction of an articulated object (a lever ball valve), with 3D part labels, a stem-axis estimate and geometric contact candidates for a robot arm.**
+
+A small proof of concept by Udaka A. Manawadu. It is a rigid articulated test object, not a cable loom, and it is not a finished manipulation system: see [Limitations](#limitations).
+
+![Pipeline stages on the R01 session](experiments/R01/pipeline_figure/pipeline_stages.png)
+
+## What it does
+
+A JACO arm carries a RealSense camera around a KITZ TK-25A ball valve and records 62 colour images (session **R01**). The pipeline then:
+
+1. **Reconstructs** the scene from the RGB images only with COLMAP (structure-from-motion + multi-view stereo). The RealSense depth is never used to build the model.
+2. **Sets metric scale and the robot frame** from the arm's recorded camera poses (Sim(3) fit; no valve dimension is used).
+3. **Fuses 2D part masks into 3D** (body / lever) by probability-weighted multi-view voting with a visibility test.
+4. **Estimates the stem axis**: lever-blade plane for the stem direction, body cylinder for the flow axis.
+5. **Proposes contact candidates** along the lever (geometry only: lever arm, turning direction, clearance, support).
+6. **Checks reliability** at every stage and reports `ok` or `weak` with the reason.
+
+A depth-based RGB-D estimate and the CAD model are used **only as separate references** for evaluation.
+
+## Results on R01 (62 images)
+
+| | Result |
+|---|---|
+| Images registered by COLMAP | 62 / 62, reprojection error 0.95 px |
+| Camera position residual (SfM vs arm) | median 2.8 mm |
+| Stem direction vs RGB-D reference | 5.3° |
+| Stem line vs reference origin | 8.5 mm |
+| Lever length / body diameter error vs catalogue / caliper | +2.4 mm / −0.8 mm |
+| Cloud-to-CAD distance at the reference pose (median) | body 1.54 mm, lever 2.00 mm |
+| Contact candidates | 8 proposed, 8 kept (geometry only, no grasp executed) |
+
+The reference is itself an estimate (stated σ ≈ 4.3 mm, 1.0°), so errors below that level cannot be resolved.
+
+![Stem axis estimate](results/gate4_axis.png)
+
+## Validation experiments (existing R01 data only)
+
+No new data was captured and the robot was not moved. Details: [experiments/R01/REPORT.md](experiments/R01/REPORT.md).
+
+- **Label-fusion ablation.** Minimum observing views has no effect up to 16. Agreement 0.8 gives a 30.9 mm stem-line error while the check still says `ok`, which is a silent failure; only 0.9 is flagged `weak`.
+- **Accuracy against CAD.** Median distance 1.54 mm (body) and 2.00 mm (lever) at the reference pose; completeness within 5 mm is 67 % (body) and 54 % (lever).
+- **Number of views.** With 8 or 16 images COLMAP registers too few views and no axis is produced. With 24 images the check reports `ok`, but the stem axis is about 125° wrong (lever partly reconstructed). That is a second silent failure. 32 and 48 images have not been tested yet.
+- **Gaussian splatting** (rendering only, not used for any measurement): PSNR 24.8 dB, SSIM 0.90 on 8 test renders.
+
+![Label-fusion ablation](experiments/R01/fusion_ablation/fusion_ablation.png)
+
+## Limitations
+
+- One object, one session (R01). No claims about other valves, other objects or cable looms.
+- The axis is a **geometric hypothesis**, not motion-based articulation estimation.
+- **No grasp or turning was executed.** Contacts are geometric candidates; collision and IK are unchecked; torque values are ideal r·F per newton, not safe or measured torques.
+- The reliability check can pass a wrong answer (fusion agreement 0.8; 24 views). A stricter check is future work.
+- The full scan uses 62 views and dense MVS takes about 9 minutes on the GPU used. Reducing views safely (view selection, a minimum-view study) is open work.
+- Thresholds in `config.yaml` are proposed starting values, not validated ones.
+
+## Data in this repository
+
+| Path | Content |
+|---|---|
+| `images/` | 62 raw RGB images, 640×480 (R01) |
+| `static_masks/` | 2D masks (0 background, 1 body, 2 lever) and per-pixel probabilities, from the existing segmentation (YOLOv8s + RASE-UNet) |
+| `logs/manifest.json` | colour intrinsics and the camera pose of every image in the robot base frame |
+| `results/` | R01 outputs: point clouds, labels, axis, contacts, metrics, figures |
+| `experiments/R01/` | validation experiments: CSV, JSON, figures and report |
+
+Not included: the capture software and segmentation models (`Valve_Pipeline`), the CAD model and the RGB-D reference file. Without the reference, the pipeline still runs and reports reference errors as N/A.
+
+## Running it
+
+Requirements: Python ≥ 3.10, COLMAP (a CUDA build is needed for dense reconstruction), and the packages in `requirements.txt`.
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Set `colmap.binary` in `config.yaml` to your COLMAP executable (or just `colmap` if it is on your PATH). Then, from this folder, with the included images, masks and poses:
+
+```bash
+python3 scripts/run_colmap.py      --config config.yaml --force --profile low_texture   # Gate 2: SfM + MVS
+python3 scripts/align_to_robot.py  --config config.yaml   # metric scale and robot frame from arm poses
+python3 scripts/fuse_labels.py     --config config.yaml   # Gate 3: 3D labels
+python3 scripts/estimate_axis.py   --config config.yaml   # Gate 4: stem axis
+python3 scripts/grasp_candidates.py --config config.yaml  # Gate 5: contact candidates
+python3 scripts/evaluate.py        --config config.yaml   # metrics table
+python3 -m pytest -q tests                                 # synthetic tests
+```
+
+COLMAP is not deterministic, so a rerun can differ slightly from the saved results. Capturing new sessions (`import_captures.py`, `capture_monitor.py`) needs the separate `Valve_Pipeline` software; see [PROCEDURE.md](PROCEDURE.md). Optional Gaussian splatting: [README_SPLAT.md](README_SPLAT.md). Experiment scripts: [scripts/experiments/README.md](scripts/experiments/README.md). Stage-by-stage design notes: [docs/PIPELINE.md](docs/PIPELINE.md).
+
+Exit codes: 0 pass, 3 pass with warnings (read them), 2 failed check or bad input.
+
+## Repository layout
+
+```
+config.yaml                 paths, labels, camera model, thresholds
+scripts/run_colmap.py       Gate 2: COLMAP SfM and dense MVS
+scripts/align_to_robot.py   Gate 2: Sim(3) to the robot base frame
+scripts/fuse_labels.py      Gate 3: multi-view label fusion
+scripts/estimate_axis.py    Gate 4: stem and flow axes
+scripts/grasp_candidates.py Gate 5: contact candidates
+scripts/evaluate.py         metrics
+scripts/triangulate_known_poses.py   alternative: reconstruction from the arm poses
+scripts/gaussian_splat.py   optional renders (rendering only)
+scripts/experiments/        validation experiments on R01
+scripts/vrp/                library: config, io, geometry, fusion, axis, contacts
+tests/                      synthetic tests
+```
+
+## Safety
+
+The code never commands the robot. Images were captured with separate software under operator supervision, with the valve isolated, depressurised and fixed.
+
+## License
+
+BSD 2-Clause. See [LICENSE](LICENSE).
+
+## Contact
+
+Udaka A. Manawadu · udaka21@gmail.com · ORCID [0000-0003-0839-9944](https://orcid.org/0000-0003-0839-9944)

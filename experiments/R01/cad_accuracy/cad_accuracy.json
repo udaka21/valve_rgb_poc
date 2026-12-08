@@ -1,0 +1,105 @@
+{
+  "reference_file": "valve_gt_R01.txt",
+  "reference_sigma": {
+    "sigma_t_mm": "4.3",
+    "sigma_R_deg": "1.0"
+  },
+  "handle_angle_deg": -80.81,
+  "handle_angle_sign_used": 1,
+  "handle_angle_sign_test_median_mm": {
+    "1": 2.001066724431612,
+    "-1": 33.81667844370231
+  },
+  "points": {
+    "body": 2041,
+    "lever": 2957
+  },
+  "A_at_reference_pose": {
+    "accuracy_body": {
+      "n": 2041,
+      "median_mm": 1.5449390508546834,
+      "mean_mm": 1.8037678569205045,
+      "rms_mm": 2.2353598237387926,
+      "p90_mm": 3.415570032349929,
+      "share_le_2mm": 0.6452719255267026,
+      "share_le_5mm": 0.9666829985301323
+    },
+    "accuracy_lever": {
+      "n": 2957,
+      "median_mm": 2.001066724431612,
+      "mean_mm": 2.28255527370063,
+      "rms_mm": 2.7613455757118834,
+      "p90_mm": 4.470230082055868,
+      "share_le_2mm": 0.49983090970578287,
+      "share_le_5mm": 0.9384511329049713
+    },
+    "accuracy_body_and_lever": {
+      "n": 4998,
+      "median_mm": 1.78711373683295,
+      "mean_mm": 2.087036042478494,
+      "rms_mm": 2.559642658703034,
+      "p90_mm": 4.219580020928837,
+      "share_le_2mm": 0.5592236894757903,
+      "share_le_5mm": 0.9499799919967987
+    },
+    "completeness_body": {
+      "share_le_2mm": 0.2885271490690155,
+      "share_le_5mm": 0.6694168803657041,
+      "cad_samples": 44845
+    },
+    "completeness_lever": {
+      "share_le_2mm": 0.1786518013832972,
+      "share_le_5mm": 0.5352534324352225,
+      "cad_samples": 48435
+    }
+  },
+  "B_after_rigid_icp": {
+    "accuracy_body": {
+      "n": 2041,
+      "median_mm": 2.0330043962770916,
+      "mean_mm": 2.6426981461708037,
+      "rms_mm": 3.3327717497931397,
+      "p90_mm": 5.843713157543597,
+      "share_le_2mm": 0.49142577168054874,
+      "share_le_5mm": 0.8451739343459088
+    },
+    "accuracy_lever": {
+      "n": 2957,
+      "median_mm": 0.6641580538180483,
+      "mean_mm": 0.9781691404609706,
+      "rms_mm": 1.4818667827280956,
+      "p90_mm": 1.8033617482689677,
+      "share_le_2mm": 0.9046330740615489,
+      "share_le_5mm": 0.9814000676361176
+    },
+    "accuracy_body_and_lever": {
+      "n": 4998,
+      "median_mm": 0.9288434085813599,
+      "mean_mm": 1.6579017736449981,
+      "rms_mm": 2.415581492751717,
+      "p90_mm": 4.439348016456491,
+      "share_le_2mm": 0.7358943577430972,
+      "share_le_5mm": 0.9257703081232493
+    },
+    "completeness_body": {
+      "share_le_2mm": 0.31548667632957966,
+      "share_le_5mm": 0.6759058980934329,
+      "cad_samples": 44845
+    },
+    "completeness_lever": {
+      "share_le_2mm": 0.43365334985031484,
+      "share_le_5mm": 0.7407659750180654,
+      "cad_samples": 48435
+    }
+  },
+  "icp_refinement_of_reference": {
+    "translation_mm": 7.696723021001275,
+    "rotation_deg": 7.622953186930088,
+    "stem_axis_change_deg": 5.431842459271484
+  },
+  "notes": [
+    "Distances in the robot base frame; RGB scale from arm camera poses, never from valve size.",
+    "CAD dimensions marked ASSUMED (hex length, centre body diameter, plate thickness, grip shape) bound the attainable accuracy.",
+    "Condition B lets the CAD pose absorb error, so its residual is a lower bound on shape error."
+  ]
+}

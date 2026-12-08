@@ -1,0 +1,125 @@
+{
+  "status": "ok",
+  "reasons": [],
+  "notes": [
+    "lever-tail pivot and body-centre stem lines differ by 42.1 mm (lever probably only partly observed)"
+  ],
+  "origin_method": "body_mid",
+  "stem_axis": {
+    "point": [
+      -0.052651752998716245,
+      -0.4677364891215646,
+      0.3403591152563727
+    ],
+    "direction": [
+      0.0003713667443914597,
+      0.9932378621522858,
+      -0.11609656012948143
+    ],
+    "convention": "unit vector from body towards the lever (right-hand rule gives the turning sense)"
+  },
+  "origin_ball_centre": [
+    -0.052651752998716245,
+    -0.4677364891215646,
+    0.3403591152563727
+  ],
+  "stem_line_candidates": {
+    "body_mid": {
+      "point": [
+        -0.052651752998716245,
+        -0.4677364891215646,
+        0.3403591152563727
+      ],
+      "gap_to_flow_axis_m": 0.0
+    },
+    "lever_pivot": {
+      "point": [
+        -0.09467050160272901,
+        -0.4675289027783759,
+        0.3420006647530653
+      ],
+      "gap_to_flow_axis_m": 0.041846665950287944
+    }
+  },
+  "stem_line_disagreement_m": 0.042051314023311984,
+  "pivot_on_lever": [
+    -0.052633642889826235,
+    -0.4193001492798498,
+    0.3346975384527052
+  ],
+  "lever_tip": [
+    -0.15500728639274666,
+    -0.41883827420067493,
+    0.33832153600312914
+  ],
+  "lever_tail_observed": [
+    -0.07966060957205848,
+    -0.41915572668305573,
+    0.33584666013649916
+  ],
+  "lever_direction": [
+    -0.9994521281187013,
+    0.004210916426309019,
+    0.03282852085991067
+  ],
+  "lever_length_from_pivot_m": 0.10243847125879724,
+  "lever_observed_span_m": [
+    0.027050491483802435,
+    0.10243847125879724
+  ],
+  "lever_to_flow_axis_angle_deg": 84.70342663935224,
+  "flow_axis": {
+    "point": [
+      -0.052651752998716245,
+      -0.4677364891215646,
+      0.3403591152563727
+    ],
+    "direction": [
+      -0.059306369486393846,
+      0.11591409368198723,
+      0.9914871040130713
+    ]
+  },
+  "body_radius_m": 0.018585390745681152,
+  "body_length_extent_m": 0.061718871339496995,
+  "residuals": {
+    "lever_plane_rms_m": 0.001238544718270112,
+    "lever_plane_inliers": 2471,
+    "handle_points": 2957,
+    "body_circle_rms_m": 0.0010376200137906123,
+    "body_inliers": 1709,
+    "body_points": 2041,
+    "body_coverage_deg": 310.0,
+    "body_radius_bootstrap_sd_m": 9.507408634354937e-05,
+    "stem_to_flow_axis_gap_m": 0.0
+  },
+  "params": {
+    "plane_threshold_m": 0.0025,
+    "pivot_offset_m": 0.015,
+    "min_handle_inliers": 80,
+    "min_body_inliers": 80,
+    "max_plane_rms_m": 0.002,
+    "min_body_coverage_deg": 90,
+    "max_axis_gap_m": 0.01,
+    "max_radius_std_m": 0.0015,
+    "origin_method": "body_mid",
+    "expected_lever_length_m": 0.1,
+    "extra": {}
+  },
+  "independent_checks": {
+    "vs_rgbd_reference": {
+      "stem_direction_error_deg": 5.277165508664954,
+      "flow_axis_error_deg": 4.219688953438599,
+      "origin_error_m": 0.008501034162318143,
+      "reference_origin_to_estimated_stem_line_m": 0.00849229987448914,
+      "lever_to_flow_axis_angle_ref_deg": 80.81,
+      "lever_to_flow_axis_angle_error_deg": 3.893426639352242,
+      "note": "reference = CAD fitted to fused RGB-D clouds (different modality), stated sigma in its file"
+    },
+    "lever_length_error_m": 0.0024384712587972313,
+    "body_diameter_error_m": -0.0008292185086376941
+  },
+  "frame": "robot_base",
+  "units": "m",
+  "note": "Geometric hypothesis from static RGB-only geometry; not motion-validated kinematics."
+}

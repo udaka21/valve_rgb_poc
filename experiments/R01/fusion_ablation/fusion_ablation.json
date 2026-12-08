@@ -1,0 +1,29 @@
+{
+  "min_views": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    16,
+    20,
+    25,
+    30,
+    40
+  ],
+  "min_agreement": [
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "default": [
+    3,
+    0.7
+  ],
+  "points": 249023,
+  "fixed": "reconstruction, visibility, masks, probability weighting, axis and contact parameters",
+  "note": "votes are probability-weighted as in Gate 3; support = number of visible views with a mask"
+}

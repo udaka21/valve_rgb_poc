@@ -1,0 +1,15 @@
+{
+  "views": 8,
+  "psnr_db": {
+    "mean": 24.8072524021551,
+    "min": 19.73865858746605,
+    "max": 29.481415990997917
+  },
+  "ssim": {
+    "mean": 0.8979706540703773,
+    "min": 0.8516293168067932,
+    "max": 0.9417040944099426
+  },
+  "lpips": "not computed (No module named 'lpips')",
+  "note": "From 8-bit PNGs saved by gaussian_splat.py; may differ slightly from the float PSNR in logs/gate_splat.json."
+}

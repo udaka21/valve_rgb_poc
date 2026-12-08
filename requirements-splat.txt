@@ -1,0 +1,9 @@
+# .venv-splat only (see README_SPLAT.md). Install torch first from the CUDA 12.8 index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+ninja
+packaging
+numpy
+scipy
+opencv-python
+pyyaml
+gsplat

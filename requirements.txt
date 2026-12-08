@@ -1,0 +1,8 @@
+# Geometry environment for valve_rgb_poc (project-local venv; the segmentation stack is not touched)
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.7
+pyyaml>=6.0
+matplotlib>=3.7
+pytest>=7.0
+# open3d is optional (viewing only); CloudCompare works as well

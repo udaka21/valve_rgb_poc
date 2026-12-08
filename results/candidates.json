@@ -1,0 +1,337 @@
+{
+  "params": {
+    "n_positions": 8,
+    "hub_margin_m": 0.02,
+    "tip_margin_m": 0.005,
+    "slab_m": 0.008,
+    "min_support": 15,
+    "support_ref": 40,
+    "clearance_ref_m": 0.03,
+    "min_clearance_m": 0.005,
+    "max_unknown_fraction": 0.5,
+    "neighbourhood_m": 0.01,
+    "w_clearance": 0.3,
+    "w_accessibility": 0.25,
+    "w_kinematic": 0.25,
+    "w_confidence": 0.2,
+    "gripper_max_opening_m": null
+  },
+  "frame": "robot_base",
+  "units": "m",
+  "axis_status": "ok",
+  "candidates": [
+    {
+      "id": 1,
+      "s_along_lever_m": 0.032050491483802436,
+      "reject": [],
+      "support_points": 386,
+      "observed": true,
+      "position": [
+        -0.08371539968347087,
+        -0.4197368633562168,
+        0.3382755457976009
+      ],
+      "lever_arm_m": 0.03127822980961136,
+      "turn_direction_positive": [
+        0.11199838946469268,
+        0.11532482226586144,
+        0.9869936910267779
+      ],
+      "turn_direction_negative": [
+        -0.11199838946469268,
+        -0.11532482226586144,
+        -0.9869936910267779
+      ],
+      "ideal_torque_per_newton_Nm": 0.03127822980961136,
+      "local_width_m": 0.019980669180746646,
+      "local_thickness_m": 0.004554747446927687,
+      "clearance_m": 0.00945109020005666,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.16321243523316062,
+      "C_clearance": 0.3150363400018887,
+      "A_lever_arm_ratio": 0.30533674922374676,
+      "K_kinematic": null,
+      "Q_confidence": 0.9148159623146057,
+      "score": 0.4717443756925659,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 8
+    },
+    {
+      "id": 2,
+      "s_along_lever_m": 0.041391631451658834,
+      "reject": [],
+      "support_points": 252,
+      "observed": true,
+      "position": [
+        -0.0938935602272722,
+        -0.4184145134403122,
+        0.33450032328634605
+      ],
+      "lever_arm_m": 0.0412603546174608,
+      "turn_direction_positive": [
+        -0.002255489478548789,
+        0.11609710477939895,
+        0.9932353069786907
+      ],
+      "turn_direction_negative": [
+        0.002255489478548789,
+        -0.11609710477939895,
+        -0.9932353069786907
+      ],
+      "ideal_torque_per_newton_Nm": 0.0412603546174608,
+      "local_width_m": 0.020059722232168398,
+      "local_thickness_m": 0.0037379062693428944,
+      "clearance_m": 0.01079547810334385,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.0947867298578199,
+      "C_clearance": 0.35984927011146167,
+      "A_lever_arm_ratio": 0.4027818270854704,
+      "K_kinematic": null,
+      "Q_confidence": 0.8376327157020569,
+      "score": 0.5015690412602899,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 7
+    },
+    {
+      "id": 3,
+      "s_along_lever_m": 0.05073277141951524,
+      "reject": [],
+      "support_points": 272,
+      "observed": true,
+      "position": [
+        -0.10344521165437476,
+        -0.41796833402342604,
+        0.33762474204877824
+      ],
+      "lever_arm_m": 0.050904108691589595,
+      "turn_direction_positive": [
+        0.060152877450395256,
+        0.11586414994535613,
+        0.991441944892326
+      ],
+      "turn_direction_negative": [
+        -0.060152877450395256,
+        -0.11586414994535613,
+        -0.991441944892326
+      ],
+      "ideal_torque_per_newton_Nm": 0.050904108691589595,
+      "local_width_m": 0.020063534163588304,
+      "local_thickness_m": 0.0034123868209424146,
+      "clearance_m": 0.011832378641796953,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.02830188679245283,
+      "C_clearance": 0.3944126213932318,
+      "A_lever_arm_ratio": 0.49692374423459623,
+      "K_kinematic": null,
+      "Q_confidence": 0.8267703056335449,
+      "score": 0.5438783781377702,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 6
+    },
+    {
+      "id": 4,
+      "s_along_lever_m": 0.06007391138737164,
+      "reject": [],
+      "support_points": 240,
+      "observed": true,
+      "position": [
+        -0.11231762317391142,
+        -0.41799901920800897,
+        0.3379341445803077
+      ],
+      "lever_arm_m": 0.05977914431697664,
+      "turn_direction_positive": [
+        0.0563035238273687,
+        0.11589163607298647,
+        0.9916647830254677
+      ],
+      "turn_direction_negative": [
+        -0.0563035238273687,
+        -0.11589163607298647,
+        -0.9916647830254677
+      ],
+      "ideal_torque_per_newton_Nm": 0.05977914431697664,
+      "local_width_m": 0.020200083272942315,
+      "local_thickness_m": 0.0034622135292166067,
+      "clearance_m": 0.011198722865197398,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.031088082901554404,
+      "C_clearance": 0.3732907621732466,
+      "A_lever_arm_ratio": 0.583561464578601,
+      "K_kinematic": null,
+      "Q_confidence": 0.8157390356063843,
+      "score": 0.5613672025572014,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 5
+    },
+    {
+      "id": 5,
+      "s_along_lever_m": 0.06941505135522805,
+      "reject": [],
+      "support_points": 225,
+      "observed": true,
+      "position": [
+        -0.12185699639894729,
+        -0.4179846114527671,
+        0.3371945776442229
+      ],
+      "lever_arm_m": 0.06927377830809628,
+      "turn_direction_positive": [
+        0.03800692482844248,
+        0.11599866647928589,
+        0.9925219307602795
+      ],
+      "turn_direction_negative": [
+        -0.03800692482844248,
+        -0.11599866647928589,
+        -0.9925219307602795
+      ],
+      "ideal_torque_per_newton_Nm": 0.06927377830809628,
+      "local_width_m": 0.019787337123658266,
+      "local_thickness_m": 0.003355153862691751,
+      "clearance_m": 0.012231280817505451,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.09923664122137404,
+      "C_clearance": 0.40770936058351503,
+      "A_lever_arm_ratio": 0.6762476778190613,
+      "K_kinematic": null,
+      "Q_confidence": 0.8105011582374573,
+      "score": 0.6046332790364151,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 3
+    },
+    {
+      "id": 6,
+      "s_along_lever_m": 0.07875619132308445,
+      "reject": [],
+      "support_points": 225,
+      "observed": true,
+      "position": [
+        -0.13157169179460204,
+        -0.4182788737696885,
+        0.3400879009032517
+      ],
+      "lever_arm_m": 0.07912765328195535,
+      "turn_direction_positive": [
+        0.06916012826490492,
+        0.11579307308880278,
+        0.9908626750882451
+      ],
+      "turn_direction_negative": [
+        -0.06916012826490492,
+        -0.11579307308880278,
+        -0.9908626750882451
+      ],
+      "ideal_torque_per_newton_Nm": 0.07912765328195535,
+      "local_width_m": 0.019031610040268043,
+      "local_thickness_m": 0.0038231035860055718,
+      "clearance_m": 0.008932814924467139,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.18471337579617833,
+      "C_clearance": 0.297760497482238,
+      "A_lever_arm_ratio": 0.7724407862554861,
+      "K_kinematic": null,
+      "Q_confidence": 0.8251085877418518,
+      "score": 0.5966134178092176,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 4
+    },
+    {
+      "id": 7,
+      "s_along_lever_m": 0.08809733129094084,
+      "reject": [],
+      "support_points": 219,
+      "observed": true,
+      "position": [
+        -0.14100807160077689,
+        -0.41823700749462756,
+        0.3381089661416627
+      ],
+      "lever_arm_m": 0.08844441492874004,
+      "turn_direction_positive": [
+        0.03970613918008151,
+        0.11599036857466179,
+        0.9924563753179915
+      ],
+      "turn_direction_negative": [
+        -0.03970613918008151,
+        -0.11599036857466179,
+        -0.9924563753179915
+      ],
+      "ideal_torque_per_newton_Nm": 0.08844441492874004,
+      "local_width_m": 0.01751385877263356,
+      "local_thickness_m": 0.0035486927729825313,
+      "clearance_m": 0.010282938874657645,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.09414225941422594,
+      "C_clearance": 0.34276462915525485,
+      "A_lever_arm_ratio": 0.8633906172349736,
+      "K_kinematic": null,
+      "Q_confidence": 0.8093938827514648,
+      "score": 0.6407410928074838,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 2
+    },
+    {
+      "id": 8,
+      "s_along_lever_m": 0.09743847125879723,
+      "reject": [],
+      "support_points": 314,
+      "observed": true,
+      "position": [
+        -0.1503022511338784,
+        -0.4192405761930005,
+        0.3382428425326115
+      ],
+      "lever_arm_m": 0.09773217832414866,
+      "turn_direction_positive": [
+        0.03610117502715695,
+        0.11600757331050822,
+        0.9925920350759752
+      ],
+      "turn_direction_negative": [
+        -0.03610117502715695,
+        -0.11600757331050822,
+        -0.9925920350759752
+      ],
+      "ideal_torque_per_newton_Nm": 0.09773217832414866,
+      "local_width_m": 0.015220955935079383,
+      "local_thickness_m": 0.003892407236847084,
+      "clearance_m": 0.0077687948690191785,
+      "nearest_obstacle_label": 0,
+      "unknown_fraction_nearby": 0.29292929292929293,
+      "C_clearance": 0.25895982896730596,
+      "A_lever_arm_ratio": 0.9540573685177441,
+      "K_kinematic": null,
+      "Q_confidence": 0.8227523565292358,
+      "score": 0.6410036828339667,
+      "score_basis": "C+A+Q (renormalised; K unchecked)",
+      "gripper_fit": "unchecked",
+      "collision_check": "unchecked (no gripper model)",
+      "ik_check": "unchecked",
+      "rank": 1
+    }
+  ],
+  "note": "Geometry-only candidates; not force-aware, not executed, collision and IK unchecked."
+}

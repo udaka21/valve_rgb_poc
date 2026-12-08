@@ -1,0 +1,98 @@
+# valve_rgb_poc configuration. Relative paths are relative to this file's folder.
+# Every value here is a proposed starting point, not a validated threshold.
+
+dataset:
+  # A Valve_Pipeline capture session (one valve placement, valve not moved).
+  # R01 = new RGB scan session (2026-12-06). S03 = older 100-view TK-25A session (offline data):
+  # to use S03, change this AND reference.valve_gt to calibration/valve_gt_S03b.txt.
+  source_session: ../Valve_Pipeline/realsense_captures/R01
+  skip_robot_moving: true          # drop captures flagged robot_moving = 1 in pose_log.csv
+  min_seg_pixels: 0                # 0 = keep views without a detected valve (they still help SfM)
+
+paths:
+  images: images                   # 000001.png ... (raw RGB, never the enhanced image)
+  masks: static_masks              # 000001.png, labels 0 background / 1 body / 2 handle
+  probs: static_masks/probs        # 000001.npz with body/handle probabilities (optional)
+  manifest: logs/manifest.json
+  work: work
+  results: results
+  logs: logs
+
+labels:
+  background: 0
+  body: 1
+  handle: 2
+  unknown: -1
+
+camera:
+  # PINHOLE with the RealSense colour intrinsics (Valve_Pipeline stores fx, fy, ppx, ppy and no
+  # distortion). Fixed intrinsics mean the original images, the masks and the dense images share
+  # one pixel grid.
+  model: PINHOLE
+  refine_intrinsics: false
+
+colmap:
+  binary: /home/udaka/Documents/GitHub/colmap_cuda/build/src/colmap/exe/colmap   # COLMAP 4.2.1 with CUDA (built 2026-12-06); apt 3.9.1 = "colmap"
+  use_gpu: auto                    # auto | true | false
+  matcher: exhaustive              # exhaustive is fine for <= ~150 images
+  profile: default                 # default | low_texture (more SIFT features, weaker initial pair)
+  dense: auto                      # auto = try if COLMAP reports CUDA; true; false
+  max_image_size: 640              # keep the 640x480 grid so masks stay aligned
+
+alignment:
+  # Metric scale and robot frame: similarity transform from COLMAP camera centres to the
+  # recorded camera positions in the robot base frame (cam_base_* in pose_log.csv).
+  # This uses the arm, not any valve dimension, so valve lengths stay free for validation.
+  method: robot_poses              # robot_poses | manual_scale | none
+  ransac_threshold_m: 0.01
+  manual_scale: null               # metres per COLMAP unit, only for method manual_scale
+
+fusion:
+  mode: auto                       # auto (dense if fused.ply exists, else sparse) | dense | sparse
+  min_views: 3
+  min_agreement: 0.70
+  use_probabilities: true
+  visibility: auto                 # auto (MVS depth maps if present, else z-buffer) | depth_maps | zbuffer
+  zbuffer_cell_px: 3               # splat size for the point z-buffer
+  depth_tolerance_rel: 0.01        # visible if z <= z_surface * (1 + tol)
+  depth_tolerance_abs_m: 0.004     # plus this (converted to model units with the alignment scale)
+  voxel_m: 0.0                     # optional downsampling before fusion (0 = off)
+
+crop:
+  # Optional box in the robot base frame (metres). null = keep the whole cloud.
+  base_min: null                   # e.g. [0.05, -0.75, 0.25]
+  base_max: null                   # e.g. [0.25, -0.55, 0.45]
+
+reference:
+  # Independent checks, never used to set the scale.
+  valve_gt: ../Valve_Pipeline/calibration/valve_gt_R01.txt    # RGB-D multiview fit (different modality); must match the session
+  measured_lengths_m: {lever_length: 0.100, body_diameter: 0.038}   # TK-25A drawing: D 100 (KITZ catalogue), hex across flats 38 (caliper)
+                                   # lever_length = stem centre to lever tip
+
+axis:                              # Gate 4, ball valve (lever plane + body cylinder)
+  plane_threshold_m: 0.0025        # RANSAC inlier distance for the lever blade plane
+  origin_method: body_mid          # body_mid: stem at the middle of the symmetric body (default since
+                                   # 2026-12-06, chosen after S03; R01 is the first test with it fixed)
+                                   # lever_pivot: lever tail + pivot_offset_m (fails on a partly seen lever)
+  pivot_offset_m: 0.015            # TK-25A: lever tail behind the stem (models/TK-25A parameters)
+  expected_lever_length_m: 0.100   # TK-25A catalogue D; used only to flag a partly observed lever
+  min_handle_inliers: 80
+  min_body_inliers: 80
+  max_plane_rms_m: 0.002
+  min_body_coverage_deg: 90
+  max_axis_gap_m: 0.010            # stem line vs flow axis closest distance
+  max_radius_std_m: 0.0015
+
+grasp:                             # Gate 5, contact candidates on the lever (geometry only)
+  n_positions: 8
+  hub_margin_m: 0.020              # keep clear of the stem nut
+  tip_margin_m: 0.005
+  slab_m: 0.008
+  min_support: 15
+  min_clearance_m: 0.005
+  max_unknown_fraction: 0.5
+  w_clearance: 0.30                # illustrative weights, not learned or validated
+  w_accessibility: 0.25
+  w_kinematic: 0.25                # IK not available: left out and the rest renormalised
+  w_confidence: 0.20
+  gripper_max_opening_m: null      # JACO gripper opening if known; null = gripper fit unchecked

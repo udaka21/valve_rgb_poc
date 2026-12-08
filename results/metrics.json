@@ -1,0 +1,163 @@
+{
+  "rows": [
+    {
+      "group": "Capture",
+      "metric": "images captured (imported)",
+      "value": "62",
+      "interpretation": "RGB views"
+    },
+    {
+      "group": "Capture",
+      "metric": "robot poses / masks",
+      "value": "62 / 62",
+      "interpretation": "metadata available"
+    },
+    {
+      "group": "Reconstruction",
+      "metric": "registered / captured",
+      "value": "62 / 62",
+      "interpretation": "SfM reliability"
+    },
+    {
+      "group": "Reconstruction",
+      "metric": "mean reprojection error",
+      "value": "0.945 px",
+      "interpretation": "SfM consistency"
+    },
+    {
+      "group": "Reconstruction",
+      "metric": "sparse points / median track",
+      "value": "4049 / 3.0",
+      "interpretation": "coverage"
+    },
+    {
+      "group": "Reconstruction",
+      "metric": "dense",
+      "value": "fused 249023",
+      "interpretation": "MVS"
+    },
+    {
+      "group": "Scale / frame",
+      "metric": "scale (m per COLMAP unit)",
+      "value": "0.09057",
+      "interpretation": "from arm camera poses"
+    },
+    {
+      "group": "Scale / frame",
+      "metric": "camera position residual median / RMS",
+      "value": "2.8 / 4.3 mm",
+      "interpretation": "SfM + kinematics + hand-eye"
+    },
+    {
+      "group": "Scale / frame",
+      "metric": "camera orientation residual median",
+      "value": "1.45 deg",
+      "interpretation": "same"
+    },
+    {
+      "group": "3D labels",
+      "metric": "body / handle / unknown / background",
+      "value": "2041 / 2957 / 9920 / 234105",
+      "interpretation": "dense, mvs_depth_maps"
+    },
+    {
+      "group": "3D labels",
+      "metric": "median agreement body / handle",
+      "value": "0.75 / 0.84",
+      "interpretation": "multi-view consistency, not accuracy"
+    },
+    {
+      "group": "3D labels",
+      "metric": "2D IoU vs hand labels",
+      "value": "N/A",
+      "interpretation": "no independent hand-labelled masks yet"
+    },
+    {
+      "group": "Axis",
+      "metric": "status",
+      "value": "ok",
+      "interpretation": "all checks passed"
+    },
+    {
+      "group": "Axis",
+      "metric": "lever plane RMS / body circle RMS",
+      "value": "1.24 / 1.04 mm",
+      "interpretation": "fit quality"
+    },
+    {
+      "group": "Axis",
+      "metric": "body coverage / stem-flow gap",
+      "value": "310 deg / 0.0 mm",
+      "interpretation": "geometry support"
+    },
+    {
+      "group": "Axis",
+      "metric": "stem position method",
+      "value": "body_mid",
+      "interpretation": "lever-tail pivot and body-centre stem lines differ by 42.1 mm (lever probably only partly observed)"
+    },
+    {
+      "group": "Axis",
+      "metric": "lever observed from stem",
+      "value": "27-102 mm",
+      "interpretation": "catalogue D = 100 mm (TK-25A)"
+    },
+    {
+      "group": "Axis vs RGB-D reference",
+      "metric": "stem direction error",
+      "value": "5.3 deg",
+      "interpretation": "different modality"
+    },
+    {
+      "group": "Axis vs RGB-D reference",
+      "metric": "reference origin to stem line",
+      "value": "8.5 mm",
+      "interpretation": "axis position"
+    },
+    {
+      "group": "Axis vs RGB-D reference",
+      "metric": "flow axis error / origin error",
+      "value": "4.2 deg / 8.5 mm",
+      "interpretation": ""
+    },
+    {
+      "group": "Independent lengths",
+      "metric": "lever length error vs reference length",
+      "value": "2.4 mm",
+      "interpretation": "reference.measured_lengths_m (catalogue/caliper)"
+    },
+    {
+      "group": "Independent lengths",
+      "metric": "body diameter error vs reference length",
+      "value": "-0.8 mm",
+      "interpretation": "reference.measured_lengths_m (catalogue/caliper)"
+    },
+    {
+      "group": "Contacts",
+      "metric": "positions / kept / rejected",
+      "value": "8 / 8 / 0",
+      "interpretation": "geometry only"
+    },
+    {
+      "group": "Contacts",
+      "metric": "collision / IK checks",
+      "value": "unchecked / unchecked",
+      "interpretation": "no gripper model or IK used"
+    },
+    {
+      "group": "Contacts",
+      "metric": "real grasp success",
+      "value": "N/A",
+      "interpretation": "no physical trials"
+    }
+  ],
+  "runtimes_s": {
+    "colmap_feature_extractor": 1.008948802947998,
+    "colmap_exhaustive_matcher": 0.5520045757293701,
+    "colmap_mapper": 2.0694854259490967,
+    "colmap_image_undistorter": 0.2469348907470703,
+    "colmap_patch_match_stereo": 543.7731487751007,
+    "colmap_stereo_fusion": 1.6651456356048584,
+    "label_fusion": 1.0386204719543457
+  }
+}
