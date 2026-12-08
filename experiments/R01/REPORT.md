@@ -16,7 +16,7 @@ Three kinds of quality are kept apart throughout:
 
 | Experiment | Status |
 |---|---|
-| 1 View count (8 to 62 images) | **Partly done:** one draw (seed 0) each of 8, 16, 24, 32 and 48 images with COLMAP poses, and of 8, 16 and 24 with arm poses (results below). Seeds 1 and 2 not run yet |
+| 1 View count (8 to 62 images) | **Done for 24, 32 and 48** (3 random draws each) and for 8 and 16 (seed 0 only), with COLMAP poses; 8, 16 and 24 (seed 0) also with arm poses. Seeds 1 and 2 of 8 and 16 not run |
 | 2 Viewpoint coverage (narrow / medium / wide, 16 images) | Subsets frozen; **not run yet** |
 | 3 Label-fusion ablation | Done (this report) |
 | 4 Reconstruction accuracy against CAD | Done (this report) |
@@ -120,28 +120,35 @@ The figure shows (a) the cumulative share of points within each distance of the 
 
 These figures are rendering quality only and say nothing about geometric accuracy. The weakest view (000001, 19.7 dB) contains pink foam that moves with the camera, which breaks the splat's static-scene assumption.
 
-## Experiment 1: view count (partial results)
+## Experiment 1: view count
 
-Run with `run_view_subsets.py` on the first draw (seed 0) of 8, 16, 24, 32 and 48 images, in two modes. Raw results: `view_subsets/runs.csv` (COLMAP poses) and `view_subsets/runs_arm.csv` (arm poses). All other settings were R01's (COLMAP 4.2.1 with CUDA, `low_texture` profile, dense MVS, fusion min_views 3 and agreement 0.70). The full 62-image run is the R01 result above.
+Run with `run_view_subsets.py` on three random draws (seeds 0, 1, 2) of 24, 32 and 48 images and on seed 0 of 8 and 16 images, in two modes. Raw results: `view_subsets/runs.csv` (COLMAP poses) and `view_subsets/runs_arm.csv` (arm poses). All other settings were R01's (COLMAP 4.2.1 with CUDA, `low_texture` profile, dense MVS, fusion min_views 3 and agreement 0.70). The full 62-image run is the R01 result above.
 
-**COLMAP poses** (structure-from-motion decides the camera poses, then alignment to the arm):
+**COLMAP poses** (structure-from-motion decides the camera poses, then alignment to the arm), every run:
 
-| images | registered | dense points | body / lever points | axis check | stem dir error (deg) | lever length error (mm) | patch-match (s) |
-|---|---|---|---|---|---|---|---|
-| 8 | 3 | 279 | 6 / 4 | not run (too few points) | – | – | 13.6 |
-| 16 | 8 | 12,415 | 4 / 39 | not run (too few points) | – | – | 48.2 |
-| 24 | 12 | 20,778 | 268 / 199 | **ok** | **126.4** | −89.8 | 79.8 |
-| 32 | 32 | 110,244 | 1,172 / 1,582 | ok | 5.7 | −0.5 | 249.7 |
-| 48 | 48 | 181,226 | 1,386 / 2,354 | ok | 5.3 | +1.2 | 379.9 |
-| 62 | 62 | 249,023 | 2,041 / 2,957 | ok | 5.3 | +2.4 | 543.8 |
+| images | draw | registered | axis check | stem dir error (deg) | flow axis error (deg) | stem line vs ref. origin (mm) | lever length error (mm) | CAD median body / lever (mm) | patch-match (s) |
+|---|---|---|---|---|---|---|---|---|---|
+| 8 | s0 | 3 | not run (too few points) | – | – | – | – | – | 14 |
+| 16 | s0 | 8 | not run (too few points) | – | – | – | – | – | 48 |
+| 24 | s0 | 12 | **ok** | **126.4** | 14.0 | 8.4 | −89.8 | – | 80 |
+| 24 | s1 | 21 | weak (body radius unstable) | 6.1 | 29.3 | 5.8 | −3.6 | 1.51 / 1.26 | 151 |
+| 24 | s2 | 14 | ok | 7.0 | 5.9 | 14.6 | −4.8 | 4.01 / 0.73 | 97 |
+| 32 | s0 | 32 | ok | 5.7 | 4.1 | 10.6 | −0.5 | 1.95 / 2.41 | 250 |
+| 32 | s1 | 29 | ok | 6.8 | 5.7 | 21.8 | +2.5 | 1.24 / 1.13 | 217 |
+| 32 | s2 | 21 | ok | 10.1 | 9.1 | 23.6 | −0.7 | 1.84 / 1.30 | 163 |
+| 48 | s0 | 48 | ok | 5.3 | 10.4 | 25.6 | +1.2 | 1.67 / 2.71 | 380 |
+| 48 | s1 | 48 | ok | 5.5 | 4.2 | 8.3 | +2.9 | 1.72 / 1.72 | 379 |
+| 48 | s2 | 47 | ok | 4.4 | 14.2 | 24.5 | +2.8 | 1.50 / 2.61 | 371 |
+| 62 | all | 62 | ok | 5.3 | 4.2 | 8.5 | +2.4 | 1.54 / 2.00 | 544 |
 
-Where the axis succeeded, the remaining errors (against the RGB-D reference and the CAD model at the reference pose):
+Summary by number of images (3 draws each):
 
-| images | flow axis error (deg) | stem line vs reference origin (mm) | body diameter error (mm) | CAD median body / lever (mm) | completeness ≤ 5 mm body / lever | contacts kept |
-|---|---|---|---|---|---|---|
-| 32 | 4.1 | 10.6 | +4.0 | 1.95 / 2.41 | 50 % / 42 % | 7 of 8 |
-| 48 | 10.4 | **25.6** | −0.5 | 1.67 / 2.71 | 60 % / 43 % | 8 of 8 |
-| 62 | 4.2 | 8.5 | −0.8 | 1.54 / 2.00 | 67 % / 54 % | 8 of 8 |
+| images | stem direction recovered (< 15°) | stem dir error range (deg) | stem line vs ref. origin range (mm) | silent failures (check `ok`, axis wrong) |
+|---|---|---|---|---|
+| 24 | 2 of 3 | 6.1–7.0 (plus one at 126.4) | 5.8–14.6 | 1 of 3 |
+| 32 | 3 of 3 | 5.7–10.1 | 10.6–23.6 | 0 of 3 |
+| 48 | 3 of 3 | 4.4–5.5 | 8.3–25.6 | 0 of 3 |
+| 62 | 1 run | 5.3 | 8.5 | – |
 
 **Arm poses** (`triangulate_known_poses.py`: the recorded arm poses are used directly, then triangulation and dense MVS):
 
@@ -153,14 +160,12 @@ Where the axis succeeded, the remaining errors (against the RGB-D reference and 
 
 **What this shows.**
 
-- With 8 or 16 random views, too little of the valve is reconstructed and labelled for an axis to be fitted; the pipeline stops and says so.
-- With 24 views the axis check reports `ok`, yet the stem direction is wrong by about 125° and the lever is reconstructed about 80 to 90 mm short of its 100 mm length. This is a **silent failure**: the lever is only partly observed, and the current checks do not test lever completeness.
-- Using the arm's poses instead of COLMAP's does not fix it, so the limit is how much of the thin lever is seen, not pose estimation.
-- **From 32 views the stem direction is recovered** (5.3–5.7° from the reference, against 5.3° with all 62), all images register, the lever length is within 1.2 mm of the catalogue value, and the median distance to the CAD surface stays at about 2 to 2.7 mm. At 32 views dense MVS takes 250 s against 544 s for 62.
-- **The stem position is less stable than its direction.** At 48 views the flow axis is 10.4° off and the stem line passes 25.6 mm from the reference origin, worse than at 32 (10.6 mm), yet the check says `ok`. Fewer views is not simply worse: with one draw per count, which views are chosen matters as much as how many.
-- One draw per count only: these are examples, not averages. COLMAP is not deterministic; a repeat of the same 24 images registered a different number of cameras.
-- **On this session, the minimum lies between 24 and 32 random views** for the stem direction. Seeds 1 and 2 are needed before calling 32 reliable.
-- CAD accuracy was not computed for 8, 16 and 24 (those runs stopped before that step).
+- **8 and 16 random views are too few:** too little of the valve is reconstructed and labelled for an axis to be fitted, and the pipeline stops and says so.
+- **24 views are unreliable.** In one draw of three the axis check said `ok` while the stem direction was wrong by 126° and the lever was reconstructed 90 mm short: a **silent failure**, because the lever was only partly observed and the checks do not test lever completeness. Using the arm's poses instead of COLMAP's gave the same failure (123.5°), so the limit is how much of the thin lever is seen, not pose estimation. The other two draws recovered the stem direction (6–7°); one of them was correctly flagged `weak` because its body radius was unstable.
+- **From 32 views the stem direction was recovered in every draw** (3 of 3 at 32, 3 of 3 at 48), within 10.1° at 32 and 5.5° at 48, against 5.3° with all 62. The lever length stays within 3 mm of the catalogue value and the median distance to the CAD surface within about 1 to 2.7 mm. Dense MVS takes 163–250 s at 32 views against 544 s at 62.
+- **The stem position is the weak part.** Even with 32 or 48 views the stem line passes 8 to 26 mm from the reference origin (8.5 mm with all 62), and adding views does not reliably reduce it. In four runs it was more than 20 mm off while the check said `ok`. The stem *direction* is robust from 32 views; its *position* along the body is not, and needs a dedicated check.
+- Registration varies between draws (21 to 32 of 32 images registered), and COLMAP is not deterministic, so the same subset can give a different result on a rerun.
+- CAD accuracy was not computed for 8, 16 and 24 s0 (those runs stopped before that step).
 
 ## Experiments 1 and 2: subset design
 

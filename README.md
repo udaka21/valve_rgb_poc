@@ -41,7 +41,7 @@ No new data was captured and the robot was not moved. Details: [experiments/R01/
 
 - **Label-fusion ablation.** Minimum observing views has minimal effect up to 16 (stem line error 8.5–9.1 mm); from 20 upwards it rises to 23–28 mm. Agreement 0.8 gives a 30.9 mm stem-line error while the check still says `ok`, which is a silent failure; only 0.9 is flagged `weak`.
 - **Accuracy against CAD.** Median distance 1.54 mm (body) and 2.00 mm (lever) at the reference pose; completeness within 5 mm is 67 % (body) and 54 % (lever).
-- **Number of views** (one random draw each). With 8 or 16 images too little of the valve is reconstructed and no axis is produced (COLMAP registers 3 of 8 and 8 of 16). With 24 images the check reports `ok`, but the stem axis is about 125° wrong because the lever is only partly reconstructed, whether COLMAP's or the arm's poses are used. That is a second silent failure. From 32 images the stem direction is recovered (5.7° at 32, 5.3° at 48, 5.3° at 62) and dense MVS takes 250 s instead of 544 s. The stem position is less stable: at 48 images it is 25.6 mm from the reference while the check still says `ok`.
+- **Number of views** (3 random draws each for 24, 32 and 48). With 8 or 16 images too little of the valve is reconstructed and no axis is produced. With 24 images one draw in three failed silently: the check said `ok` but the stem axis was 126° wrong because the lever was only partly reconstructed (the arm's poses gave the same failure). **From 32 images the stem direction was recovered in every draw** (5.7–10.1° at 32, 4.4–5.5° at 48, 5.3° at 62), with dense MVS taking 163–250 s instead of 544 s. The stem *position* is less robust: with 32 or 48 images it was 8–26 mm from the reference, and in four runs more than 20 mm off while the check still said `ok`.
 - **Gaussian splatting** (rendering only, not used for any measurement): PSNR 24.8 dB, SSIM 0.90 on 8 test renders.
 
 ![Label-fusion ablation](experiments/R01/fusion_ablation/fusion_ablation.png)
@@ -52,7 +52,7 @@ No new data was captured and the robot was not moved. Details: [experiments/R01/
 - The axis is a **geometric hypothesis**, not motion-based articulation estimation.
 - **No grasp or turning was executed.** Contacts are geometric candidates; collision and IK are unchecked; torque values are ideal r·F per newton, not safe or measured torques.
 - The reliability check can pass a wrong answer (fusion agreement 0.8; 24 views). A stricter check is future work.
-- The full scan uses 62 views and dense MVS takes about 9 minutes on the GPU used (see Tested environment). 32 random views recovered the stem direction in one draw, but repeats and better view selection are needed before fewer views can be called reliable.
+- The full scan uses 62 views and dense MVS takes about 9 minutes on the GPU used (see Tested environment). 32 random views recovered the stem direction in 3 of 3 draws, but the stem position needs a better check before fewer views can be called reliable.
 - Thresholds in `config.yaml` are proposed starting values, not validated ones.
 
 ## Data in this repository
