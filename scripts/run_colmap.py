@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 2a: RGB-only reconstruction with COLMAP (sparse SfM, then dense MVS if CUDA is available).
+"""3D reconstruction and metric alignment (step 1): RGB-only reconstruction with COLMAP (sparse SfM, then dense MVS if CUDA is available).
 
 The camera is one shared PINHOLE camera with the RealSense colour intrinsics from the manifest,
 kept fixed by default, so masks and images stay on the same pixel grid. Option names are checked
@@ -115,7 +115,7 @@ def main():
     cc = cfg["colmap"]
     binary = cc.get("binary", "colmap")
     if shutil.which(binary) is None:
-        raise PipelineError(f"'{binary}' not found. Gate 0 must show a working COLMAP first "
+        raise PipelineError(f"'{binary}' not found. Check the COLMAP installation first (bash scripts/audit_env.sh) "
                             "(check apt-cache policy colmap; ask before installing).")
     man = read_json(path(cfg, "manifest"))
     img_dir, work, logs = path(cfg, "images"), path(cfg, "work"), path(cfg, "logs")

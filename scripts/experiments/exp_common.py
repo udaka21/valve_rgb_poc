@@ -14,7 +14,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from vrp.axis import AxisParams, compare_with_reference, estimate_ball_valve_axis  # noqa: E402
-from vrp.config import PipelineError, load_config, path, read_json, resolve  # noqa: E402
+from vrp.config import PipelineError, load_config, path, read_json, resolve  # noqa: E402,F401 (re-exported for the experiment scripts)
 from vrp.contacts import ContactParams, lever_candidates  # noqa: E402
 from vrp.fusion import UNKNOWN  # noqa: E402
 
@@ -45,7 +45,7 @@ def relabel(votes: np.ndarray, support: np.ndarray, min_views: int, min_agreemen
 
 
 def evaluate_labels(xyz, labels, agreement, cfg) -> dict:
-    """Run Gate 4 (axis) and Gate 5 (contacts) on one labelled cloud and return a flat row.
+    """Run axis estimation and contact-candidate generation on one labelled cloud and return a flat row.
 
     xyz must be metric, robot-base frame (as in results/fusion_votes.npz)."""
     row = {"n_body": int((labels == 1).sum()), "n_lever": int((labels == 2).sum()),

@@ -4,16 +4,17 @@ Trains 3D Gaussians on the session's posed RGB images (initialised from the dens
 renders an orbit video and stills with the stem axis and contact candidates drawn on top. It is
 **not used for any measurement**: the axis, contacts and metrics come from the MVS geometry.
 
-## One-time setup (separate environment; nothing else is touched)
+## One-time setup (a separate Python environment is used)
+
+From the repository root:
 
 ```bash
-cd ~/Documents/GitHub/valve_rgb_poc
 python3 -m venv .venv-splat
 source .venv-splat/bin/activate
 pip install --upgrade pip
-pip install torch --index-url https://download.pytorch.org/whl/cu128     # CUDA 12.8 build: needed for the RTX 5080
+pip install torch --index-url https://download.pytorch.org/whl/cu128     # CUDA 12.8 build (tested on an RTX 5080)
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
-pip install ninja packaging numpy scipy opencv-python pyyaml gsplat
+pip install -r requirements-splat-lock.txt                                # tested versions
 deactivate
 ```
 The torch check must print `True` and the GPU name. gsplat compiles its CUDA kernels the first
@@ -39,4 +40,4 @@ Or: `SPLAT=1 bash scripts/run_all.sh config.yaml low_texture` runs it at the end
 | `gaussians.ply` | standard 3DGS PLY (COLMAP model frame), viewable in common splat viewers |
 | `logs/gate_splat.json` | Gaussians, steps, time, held-out PSNR |
 
-Every 8th image is held out; the PSNR on those views is the render-quality number to quote.
+Every 8th image is held out; PSNR and SSIM on those views measure rendering quality only, not geometric accuracy.

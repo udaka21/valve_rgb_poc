@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 3: fuse the 2D body/handle masks into 3D labels on the reconstructed cloud.
+"""Semantic label fusion: fuse the 2D body/handle masks into 3D labels on the reconstructed cloud.
 
 Dense mode (work/dense/fused.ply): every point is projected into every registered image; only
 in-image points that are visible (MVS depth map, else a point-splat z-buffer) vote. Sparse mode:

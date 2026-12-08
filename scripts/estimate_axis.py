@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gate 4: candidate rotation (stem) axis of the ball valve from the fused 3D labels.
+"""Geometric axis estimation: candidate rotation (stem) axis of the ball valve from the fused 3D labels.
 
-Input: results/body.ply and results/handle.ply from Gate 3 (metric robot-base frame required).
+Input: results/body.ply and results/handle.ply from semantic label fusion (metric robot-base frame required).
 Fits the lever blade plane (stem direction), the body cylinder perpendicular to it (flow axis),
 and the stem line through the lever pivot. Compares with the RGB-D reference pose
 (reference.valve_gt, a different sensing modality) and with caliper lengths if given.
@@ -132,7 +132,7 @@ def main():
     figure(res / "gate4_axis.png", body, handle, est, T_ref if al["frame"] == "robot_base" else None)
 
     r = est["residuals"]
-    print(f"Gate 4 ({est['status']}): stem axis through {np.round(o, 4).tolist()} m, direction {np.round(n, 3).tolist()}")
+    print(f"Axis estimation ({est['status']}): stem axis through {np.round(o, 4).tolist()} m, direction {np.round(n, 3).tolist()}")
     print(f"  lever plane RMS {r['lever_plane_rms_m'] * 1000:.2f} mm ({r['lever_plane_inliers']}/{r['handle_points']} inliers); "
           f"body circle RMS {r['body_circle_rms_m'] * 1000:.2f} mm, radius {est['body_radius_m'] * 1000:.1f} mm, "
           f"coverage {r['body_coverage_deg']:.0f} deg; stem-flow gap {r['stem_to_flow_axis_gap_m'] * 1000:.1f} mm")

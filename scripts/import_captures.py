@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 1a: import one Valve_Pipeline capture session as the RGB-only reconstruction input.
+"""Data preparation (step 1): import one Valve_Pipeline capture session as the RGB-only reconstruction input.
 
 Reads (read only) <session>/capture_*/{color.png, mask_body.png, mask_handle.png,
 prob_body.tiff, prob_handle.tiff, metadata.json} and <session>/pose_log.csv, and writes:

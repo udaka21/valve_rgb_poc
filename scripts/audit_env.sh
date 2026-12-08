@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gate 0: read-only environment audit. Changes nothing on the system.
+# Environment setup: read-only environment audit. Changes nothing on the system.
 # Usage: bash scripts/audit_env.sh   (from the repository root)
 # Writes logs/environment.txt and prints the same text.
 

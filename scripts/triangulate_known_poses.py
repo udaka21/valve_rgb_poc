@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Fallback for Gate 2 when SfM fails (low texture): triangulate RGB feature matches with the camera
-poses recorded by the arm instead of poses estimated by COLMAP.
+"""Alternative reconstruction initialised with robot-arm poses (fallback when SfM fails, e.g. low texture):
+triangulate RGB feature matches with the camera poses recorded by the arm instead of poses estimated by COLMAP.
 
 Uses the COLMAP database from run_colmap.py (features and matches of the RGB images), writes a
 model whose camera poses are T_base_camera from the manifest (JACO kinematics x hand-eye), and runs

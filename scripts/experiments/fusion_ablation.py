@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Experiment 3: ablation of multi-view label fusion (minimum observations x vote agreement).
 
-Reuses the per-point votes saved by Gate 3 (results/fusion_votes.npz), so the reconstruction,
+Reuses the per-point votes saved by semantic label fusion (results/fusion_votes.npz), so the reconstruction,
 visibility test and 2D masks are identical in every setting; only the decision rule changes.
-For each setting the frozen Gate 4 (axis) and Gate 5 (contacts) code is rerun.
+For each setting the unchanged axis-estimation and contact-candidate code is rerun.
 
 Usage: python scripts/experiments/fusion_ablation.py --config config.yaml [--out experiments/R01/fusion_ablation]
 Outputs: fusion_ablation.csv (one row per setting), fusion_ablation.json (settings and notes)
@@ -56,7 +56,7 @@ def main():
         w.writerows(rows)
     json.dump({"min_views": MIN_VIEWS, "min_agreement": AGREEMENT, "default": base, "points": int(len(xyz)),
                "fixed": "reconstruction, visibility, masks, probability weighting, axis and contact parameters",
-               "note": "votes are probability-weighted as in Gate 3; support = number of visible views with a mask"},
+               "note": "votes are probability-weighted as in fuse_labels.py; support = number of visible views with a mask"},
               open(out / "fusion_ablation.json", "w"), indent=2)
     print(f"Saved {out / 'fusion_ablation.csv'}")
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 2b: metric scale and robot base frame for the RGB-only model.
+"""3D reconstruction and metric alignment (step 2): metric scale and robot base frame for the RGB-only model.
 
 COLMAP's model has an arbitrary scale and frame. Each image's camera centre C_i = -R_i^T t_i is
 matched to the camera position recorded by the arm (T_base_camera, from JACO kinematics and the

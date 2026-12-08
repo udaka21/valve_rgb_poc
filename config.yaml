@@ -2,9 +2,8 @@
 # Every value here is a proposed starting point, not a validated threshold.
 
 dataset:
-  # A Valve_Pipeline capture session (one valve placement, valve not moved).
-  # R01 = new RGB scan session (2026-12-06). S03 = older 100-view TK-25A session (offline data):
-  # to use S03, change this AND reference.valve_gt to ../Valve_Pipeline/calibration/valve_gt_S03b.txt (not published).
+  # Capture session to import (one valve placement, valve not moved). Only import_captures.py and
+  # capture_monitor.py read it; the imported R01 data are already in images/, static_masks/ and logs/.
   source_session: ../Valve_Pipeline/realsense_captures/R01
   skip_robot_moving: true          # drop captures flagged robot_moving = 1 in pose_log.csv
   min_seg_pixels: 0                # 0 = keep views without a detected valve (they still help SfM)
@@ -71,7 +70,7 @@ reference:
   measured_lengths_m: {lever_length: 0.100, body_diameter: 0.038}   # TK-25A drawing: D 100 (KITZ catalogue), hex across flats 38 (caliper)
                                    # lever_length = stem centre to lever tip
 
-axis:                              # Gate 4, ball valve (lever plane + body cylinder)
+axis:                              # geometric axis estimation, ball valve (lever plane + body cylinder)
   plane_threshold_m: 0.0025        # RANSAC inlier distance for the lever blade plane
   origin_method: body_mid          # body_mid: stem at the middle of the symmetric body (default since
                                    # 2026-12-06, chosen after S03; R01 is the first test with it fixed)
@@ -85,7 +84,7 @@ axis:                              # Gate 4, ball valve (lever plane + body cyli
   max_axis_gap_m: 0.010            # stem line vs flow axis closest distance
   max_radius_std_m: 0.0015
 
-grasp:                             # Gate 5, contact candidates on the lever (geometry only)
+grasp:                             # contact candidate generation on the lever (geometry only)
   n_positions: 8
   hub_margin_m: 0.020              # keep clear of the stem nut
   tip_margin_m: 0.005

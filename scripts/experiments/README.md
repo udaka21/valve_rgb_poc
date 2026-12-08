@@ -1,16 +1,18 @@
 # R01 validation experiments
 
-These experiments use only the existing R01 session. They capture no data, move no robot, and never write to `results/`, `work/` or `logs/`. Every output goes under `experiments/R01/`, or under `runs/exp_views/` for the per-subset pipeline runs. Read the findings in `experiments/R01/REPORT.md`.
+These experiments use only the existing R01 session. They capture no data, move no robot, and never write to `results/`, `work/` or `logs/`. Every output goes under `experiments/R01/`, or under `runs/exp_views/` for the per-subset pipeline runs. Findings are reported in `experiments/R01/REPORT.md`.
+
+`summarise_view_subsets.py` additionally needs `pandas`, and `splat_metrics.py` needs `scikit-image`; neither is in `requirements-lock.txt`.
 
 | # | Script | Where it runs | Time |
 |---|---|---|---|
 | 1, 2 | `make_view_subsets.py` (already run; subsets frozen in `experiments/R01/view_subsets/subsets.json`) | anywhere | seconds |
-| 1, 2 | `run_view_subsets.py`, then `summarise_view_subsets.py` | the PC with CUDA COLMAP | about 2 to 2.5 h |
+| 1, 2 | `run_view_subsets.py`, then `summarise_view_subsets.py` | a machine with COLMAP built with CUDA | about 2 to 2.5 h for all subsets |
 | 3 | `fusion_ablation.py` | anywhere | about 30 s |
 | 4 | `cad_accuracy.py` | anywhere | seconds |
 | 5 | `splat_metrics.py` | anywhere | seconds |
 
-## Running experiments 1 and 2 (from the valve_rgb_poc folder, in .venv)
+## Running experiments 1 and 2 (from the repository root, in the project's virtual environment)
 
 ```bash
 python scripts/experiments/run_view_subsets.py --dry-run         # list the 25 runs
@@ -25,7 +27,7 @@ python scripts/experiments/summarise_view_subsets.py              # tables + fig
 
 ## Optional: LPIPS for experiment 5
 
-LPIPS needs the `lpips` package and AlexNet weights, which download on first use (a few hundred MB, including torchvision). Only if you want it:
+LPIPS needs the `lpips` package and AlexNet weights, which download on first use (a few hundred MB, including torchvision). Optional installation:
 
 ```bash
 .venv-splat/bin/pip install lpips

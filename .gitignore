@@ -63,3 +63,9 @@ realsense_captures/
 *.bak
 *.zip
 *.tar.gz
+
+# ---- Local only: configuration for an older capture session whose data are not published ----
+config_s03.yaml
+
+# ---- Tool caches ----
+.ruff_cache/

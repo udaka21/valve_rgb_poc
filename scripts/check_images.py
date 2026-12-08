@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 1b: check the imported images before reconstruction.
+"""Data preparation (step 2): check the imported images before reconstruction.
 
 Checks image count and size, sharpness (variance of the Laplacian), near-duplicate views
 (robot camera poses, else image thumbnails), feature overlap with the nearest view (ORB matches),
@@ -184,7 +184,7 @@ def main():
         "note": "No reference length is stored: metric scale comes from the robot camera poses (alignment.method).",
     }
     write_json(path(cfg, "logs") / "gate1_report.json", report)
-    print(f"Gate 1: {n} images {report['size']}, robot poses {report['robot_poses']}/{n}, masks {n_mask}/{n}")
+    print(f"Image check: {n} images {report['size']}, robot poses {report['robot_poses']}/{n}, masks {n_mask}/{n}")
     print(f"  sharpness median {med:.0f} (min {sharp.min():.0f}), ORB matches to nearest view median {np.median(matches):.0f} (min {matches.min()})")
     if spread is not None:
         print(f"  camera spread in base frame: {np.round(spread, 3).tolist()} m")

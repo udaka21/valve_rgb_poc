@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 5: task-oriented contact candidates on the lever for turning it about the stem axis.
+"""Contact candidate generation: task-oriented contact candidates on the lever for turning it about the stem axis.
 
 Geometry only: positions on the observed lever surface, the lever arm, the turning direction and
 provisional scores. Gripper collision and IK stay UNCHECKED (no gripper model or IK is used), so
@@ -81,7 +81,7 @@ def main():
     res = path(cfg, "results")
     axis = read_json(res / "axis.json")
     if axis.get("units") != "m":
-        raise PipelineError("Contact candidates need a metric axis estimate (Gate 4)")
+        raise PipelineError("Contact candidates need a metric axis estimate (estimate_axis.py)")
     z = np.load(res / "fusion_votes.npz")
     xyz, labels, agreement = z["xyz"].astype(float), z["labels"], z["agreement"]
     gc = cfg.get("grasp", {}) or {}
@@ -113,7 +113,7 @@ def main():
             mc.append(np.tile((0, 0, 0), (20, 1)))
     write_ply(res / "candidates_markers.ply", np.vstack(mk), np.vstack(mc))
     figure(res / "gate5_candidates.png", xyz, labels, axis, cands)
-    print(f"Gate 5: {len(cands)} positions along the lever, {len(ok)} kept, {len(cands) - len(ok)} rejected "
+    print(f"Contact candidates: {len(cands)} positions along the lever, {len(ok)} kept, {len(cands) - len(ok)} rejected "
           f"(geometry only; collision and IK unchecked)")
     for c in sorted(ok, key=lambda c: c["rank"]):
         print(f"  #{c['rank']}: s={c['s_along_lever_m'] * 1000:.0f} mm, lever arm {c['lever_arm_m'] * 1000:.0f} mm, "

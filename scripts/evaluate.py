@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Collect the actual metrics of every gate into results/metrics.json and results/metrics.md.
+"""Collect the actual metrics of every pipeline stage into results/metrics.json and results/metrics.md.
 
-Only values found in the gate outputs are reported; anything missing is N/A with a reason.
+Only values found in the stage outputs are reported; anything missing is N/A with a reason.
 Usage: python scripts/evaluate.py --config config.yaml
 """
 from __future__ import annotations
@@ -49,7 +49,7 @@ def main():
                  ("Reconstruction", "dense", "fused " + str(g2["dense"].get("fused_points")) if g2["dense"].get("ok") else
                   "N/A (" + (g2["dense"].get("reason") or g2["dense"].get("error") or "not run") + ")", "MVS")]
     else:
-        rows.append(("Reconstruction", "all", "N/A", "Gate 2 not run"))
+        rows.append(("Reconstruction", "all", "N/A", "reconstruction not run"))
     kp = load(logs / "gate2_known_poses.json")
     if kp and kp.get("bundle_adjusted") and al and al.get("method") == "robot_poses":
         s2 = kp["sparse"]

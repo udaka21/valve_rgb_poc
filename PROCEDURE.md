@@ -1,95 +1,86 @@
-# Procedure: from a new capture to the result figures
+# Procedure: from a new capture to the results
 
-## A. Capture (operator moves the arm; scripts never do)
+Sections A and B need the separate capture software (`Valve_Pipeline`) and the robot, which are not part of this repository. The R01 data in this repository were produced this way; to rerun the pipeline on R01, follow [Installation and usage](README.md#5-installation-and-usage) in the README instead.
 
-1. Valve isolated, depressurised, clamped; lever at one angle. Do not touch it or the robot base
-   until the session ends. Do not recalibrate hand-eye or touch the camera bracket during it.
-2. **Texture:** put busy, static things behind and around the valve (newspaper, printed photos,
-   boxes, cables, the chessboard). Plain boards, white paper and whiteboards give COLMAP too few
-   features (R01: 433 features per image, failed; S03 shelves: 838, worked).
-3. Terminal 1 (Valve_Pipeline folder), new session name each time (R02, R03, ...):
+The commands below assume that `Valve_Pipeline` and this repository are cloned side by side in the same parent folder.
+
+## A. Capture (the operator moves the arm; the scripts never do)
+
+1. The valve is isolated, depressurised and clamped, with the lever at one angle. Neither the valve nor the robot base is touched until the session ends, and the hand-eye calibration and camera bracket are not changed during it.
+2. **Texture.** Place busy, static objects behind and around the valve (printed paper, boxes, cables, a chessboard). Plain boards and white surfaces give COLMAP too few features: in an early capture with a plain background, 433 SIFT features per image were found on average and structure-from-motion failed, whereas a textured background gave 838 and succeeded.
+3. Terminal 1, from the `Valve_Pipeline` folder, with a new session name each time (R02, R03, ...):
    ```bash
-   cd ~/Documents/GitHub/Valve_Pipeline
    ./cmake-build-release/valve_pipeline/valve_pipeline --camera realsense --gt-source kinova \
        --hand-eye calibration/T_ee_camera.txt --joint-offsets calibration/jaco_joint_offsets.txt \
        --valve-model models/TK-25A --output realsense_captures/R02 --tag R02
    ```
-4. Terminal 2 (live coverage):
+4. Terminal 2, from this repository's root (live coverage monitor):
    ```bash
-   cd ~/Documents/GitHub/valve_rgb_poc
    python3 scripts/capture_monitor.py --session ../Valve_Pipeline/realsense_captures/R02 --watch 3
    ```
-5. Per view: move, stop, wait 1 s, click the live window, SPACE once. Retake `[ROBOT MOVING]` and
-   too-dark views. About 10 deg between neighbouring views, 0.35-0.50 m, whole valve in frame,
-   three heights (below/level, 10-35 deg down, > 35 deg down), plus close views of the brass body.
-   Stop at READY (or when the reachable range is covered), press Q.
+5. For each view: move, stop, wait 1 s, then press SPACE once in the live window. Retake views marked `[ROBOT MOVING]` and views that are too dark. Aim for about 10° between neighbouring views at 0.35–0.50 m, the whole valve in frame, three heights (level, 10–35° down, more than 35° down), and close views of the body. Stop when the monitor reports READY or the reachable range is covered, then press Q.
 
-## B. RGB-D reference (separate modality, for comparison only)
+## B. RGB-D reference (a separate modality, for evaluation only)
 
+From the `Valve_Pipeline` folder:
 ```bash
-cd ~/Documents/GitHub/Valve_Pipeline
 ./cmake-build-release/valve_pipeline/valve_fuse_gt realsense_captures/R02 --tag R02 --valve-model models/TK-25A
 ```
-Check: most captures used, RMS about 3 mm. Writes `calibration/valve_gt_R02.txt`.
+Expected: most captures used, fit RMS about 3 mm. This writes `calibration/valve_gt_R02.txt` in `Valve_Pipeline`.
 
-## C. Point the config at the session
+## C. Point the configuration at the session
 
-In `config.yaml` change two lines (same session name in both):
+In `config.yaml`, change two lines to the same session name:
 ```yaml
   source_session: ../Valve_Pipeline/realsense_captures/R02
   valve_gt: ../Valve_Pipeline/calibration/valve_gt_R02.txt
 ```
-Optional, after measuring with calipers:
+Optionally, after measuring with calipers:
 ```yaml
   measured_lengths_m: {lever_length: 0.100, body_diameter: 0.044}
 ```
 
-## D. Run everything
+## D. Run all stages
 
+From this repository's root:
 ```bash
-cd ~/Documents/GitHub/valve_rgb_poc
 bash scripts/run_all.sh config.yaml               # or: bash scripts/run_all.sh config.yaml low_texture
 ```
-It stops at the first failure and saves the whole output to `logs/run_all_<time>.log`.
+The script stops at the first failure and saves the full output to `logs/run_all_<time>.log`.
 
 ## E. What to check after each step
 
-| Step | Look at | Good | If not |
+| Step | Output to inspect | Expected | If not |
 |---|---|---|---|
-| 1 import | printed counts | all views imported, poses and masks for all | webcam error: recapture with `--camera realsense` |
-| 2 check | `results/gate1_montage.jpg` | valve sharp, masks on body and lever | retake dark/blurry views |
-| 3 colmap | "registered" line | > 80% of images, error < 1 px | `low_texture` profile; recapture with more texture; or fallback F |
-| 4 align | position residual | median a few mm, most cameras inliers | many outliers in one time block = calibration changed mid-session |
-| 5 fuse | `results/gate3_overlays/` | coloured points on body and lever | check masks in the montage |
-| 6 axis | `results/gate4_axis.png`, status | ok; stem direction a few deg from the reference | read the [WEAK]/[NOTE] lines |
-| 7 contacts | `results/gate5_candidates.png` | several kept candidates on the lever | rejections say why |
-| 8 metrics | `results/metrics.md` | the table for the slide | N/A rows say what is missing |
+| 1 import | printed counts | all views imported, with poses and masks | recapture with `--camera realsense` |
+| 2 check | `results/gate1_montage.jpg` | valve sharp; masks on body and lever | retake dark or blurred views |
+| 3 reconstruction | "registered" line | more than 80 % of images, reprojection error below 1 px | use the `low_texture` profile, recapture with more texture, or section F |
+| 4 alignment | position residual | median of a few mm, most cameras inliers | many outliers in one time block suggest the calibration changed during the session |
+| 5 label fusion | `results/gate3_overlays/` | coloured points on body and lever | check the masks in the montage |
+| 6 axis | `results/gate4_axis.png`, status | `ok`; stem direction a few degrees from the reference | review the `[WEAK]` and `[NOTE]` lines |
+| 7 contacts | `results/gate5_candidates.png` | several kept candidates on the lever | the rejection reasons are printed |
+| 8 metrics | `results/metrics.md` | experimental results summary | N/A rows state what is missing |
 
-Running one step by hand: `python3 scripts/<step>.py --config config.yaml` (add `--force` to
-import or colmap to redo them). Each step only needs the steps above it.
+A single step can be run with `python3 scripts/<step>.py --config config.yaml` (add `--force` to the import or reconstruction step to redo it). Each step needs only the steps above it.
 
-## F. Fallback when COLMAP cannot register enough images
+## F. Alternative reconstruction when COLMAP cannot register enough images
 
-Triangulate the RGB feature matches from the arm's camera poses, refine the poses by bundle
-adjustment (intrinsics fixed), align back to the arm poses (the residual shows how far the images
-moved the cameras), and run dense MVS on all posed images if COLMAP has CUDA:
+Camera poses are initialised using robot kinematics in this alternative reconstruction method. The RGB feature matches are triangulated with the arm's camera poses, the poses are refined by bundle adjustment (intrinsics fixed), the model is aligned back to the arm poses (the residual shows how far the images moved the cameras), and dense multi-view stereo is run on all posed images if COLMAP has CUDA:
 ```bash
-python3 scripts/triangulate_known_poses.py --config config.yaml      # add --no-bundle-adjust to keep arm poses
+python3 scripts/triangulate_known_poses.py --config config.yaml      # add --no-bundle-adjust to keep the arm poses
 python3 scripts/fuse_labels.py      --config config.yaml
 python3 scripts/estimate_axis.py    --config config.yaml
 python3 scripts/grasp_candidates.py --config config.yaml
 python3 scripts/evaluate.py         --config config.yaml
 ```
-Reconstruction input stays RGB only. Say on any slide that the poses were initialised from the arm.
+The reconstruction input remains RGB only.
 
-## G. Using the CUDA build of COLMAP
+## G. COLMAP with CUDA
 
-After building it (for example in ~/Documents/GitHub/colmap_cuda), put the build on your PATH so that
-`colmap` runs it, e.g. in `~/.bashrc`:
+Dense multi-view stereo needs COLMAP built with CUDA (the Ubuntu package has no CUDA). After building COLMAP from source, add its executable folder to the PATH so that `colmap` runs it, for example in `~/.bashrc`:
 
 ```bash
-export PATH="$HOME/Documents/GitHub/colmap_cuda/build/src/colmap/exe:$PATH"
+export PATH="/path/to/colmap/build/src/colmap/exe:$PATH"
 ```
 
-(or set `colmap.binary` in `config.yaml` to the full path of the executable). Check with `colmap help | head -3` (it should show 4.2.1 with CUDA).
-Then rerun from `run_colmap.py --force` (or section F). Dense MVS then runs automatically.
+Alternatively, set `colmap.binary` in `config.yaml` to the full path of the executable. Check the installation with `colmap help | head -3`, which should report the version and CUDA support. Then rerun from `run_colmap.py --force` (or section F); dense reconstruction runs automatically.
