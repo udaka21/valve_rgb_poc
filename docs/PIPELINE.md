@@ -4,7 +4,7 @@ This document describes each stage of the pipeline in more detail than the [READ
 
 ## Inputs
 
-The inputs are produced by a separate capture and segmentation pipeline (`Valve_Pipeline`), which is not part of this repository. For R01 they are included in imported form.
+The inputs are produced by the author's capture and segmentation pipeline (`Valve_Pipeline`), which is part of ongoing research and not included in this repository; its segmentation models are not released. For R01 the inputs are included in imported form.
 
 | Input | Source | In this repository |
 |---|---|---|

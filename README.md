@@ -35,7 +35,7 @@ Details of each stage: [docs/PIPELINE.md](docs/PIPELINE.md).
 | Robot and camera | Kinova JACO arm; Intel RealSense colour camera, 640×480; pinhole model with the RealSense colour intrinsics, held fixed |
 | Object | KITZ TK-25A brass ball valve with lever (catalogue lever length 100 mm), fixed and depressurised |
 | Data (R01) | 62 RGB views over a 167° arc; camera poses from arm kinematics and hand-eye calibration |
-| 2D masks | From a separate segmentation pipeline (YOLOv8s detection followed by a RASE-UNet segmentation network); not included here |
+| 2D masks | Produced by the author's segmentation pipeline (YOLOv8s detection followed by RASE-UNet segmentation), which is part of ongoing research and not included in this repository. Only its output masks and probabilities for R01 are provided |
 | References | RGB-D pose estimate (CAD model fitted to depth; stated σ 4.3 mm, 1.0°) and the CAD model |
 | Software | Ubuntu 24.04.5, NVIDIA RTX 5080 (driver 595.58.03), CUDA 12.8, COLMAP 4.2.1 with CUDA, Python 3.12.3; exact package versions in `requirements-lock.txt` |
 
@@ -134,6 +134,6 @@ work/                        COLMAP working folder (generated, not included)
 
 ## 8. Licence and contact
 
-Code is released under the BSD 2-Clause licence ([LICENSE](LICENSE)). The pipeline uses COLMAP, OpenCV, NumPy, SciPy and Matplotlib, and optionally PyTorch and gsplat, each under its own licence. The 2D masks were produced by a separate segmentation pipeline that is not part of this repository. Parts of the code and documentation were developed with the assistance of an AI coding assistant (Claude, Anthropic).
+Code is released under the BSD 2-Clause licence ([LICENSE](LICENSE)). The pipeline uses COLMAP, OpenCV, NumPy, SciPy and Matplotlib, and optionally PyTorch and gsplat, each under its own licence. The 2D masks were produced by the author's segmentation pipeline, which is part of ongoing research; its models and code are not included. Parts of the code and documentation were developed with the assistance of an AI coding assistant (Claude, Anthropic).
 
 Udaka A. Manawadu · udaka21@gmail.com · ORCID [0000-0003-0839-9944](https://orcid.org/0000-0003-0839-9944)

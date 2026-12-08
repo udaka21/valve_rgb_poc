@@ -69,3 +69,12 @@ config_s03.yaml
 
 # ---- Tool caches ----
 .ruff_cache/
+
+# ---- Never publish model weights (the segmentation models are not released) ----
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.torchscript
+*.engine
+*.safetensors
